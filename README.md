@@ -32,3 +32,76 @@ When a user asks a question, the system finds the most relevant information from
 3. **Prompt Formulation**: The retrieved text chunks are combined into a context block and inserted into a system prompt alongside the user's original question.
 4. **Answer Generation**: The prompt is sent to the local `llama3.2:latest` model, which synthesizes a helpful answer strictly based on the provided context.
 5. **Citations**: The frontend displays the generated answer along with the exact source file and text chunks used to generate it.
+
+---
+
+## Setup & Run
+
+### Prerequisites
+
+- Python 3.10+
+- Ollama installed: https://ollama.com
+
+### Pull Required Models
+
+```bash
+ollama pull nomic-embed-text
+ollama pull llama3.2:latest
+```
+
+### Install Dependencies
+
+```bash
+git clone https://github.com/iam-anilsolanki/e2m_assessment.git
+cd e2m_assessment
+
+python -m venv venv
+
+# Windows
+venv\Scripts\activate
+
+# Linux/macOS
+source venv/bin/activate
+
+pip install -r requirements.txt
+```
+
+### Start Ollama
+
+```bash
+ollama serve
+```
+
+### Run Backend
+
+```bash
+cd backend
+uvicorn app:app --reload
+```
+
+Backend URL:
+
+```text
+http://localhost:8000
+```
+
+### Run Frontend
+
+Open a new terminal and activate the virtual environment.
+
+```bash
+cd frontend
+streamlit run streamlit_app.py
+```
+
+Frontend URL:
+
+```text
+http://localhost:8501
+```
+
+### Notes
+
+- This project uses local Ollama models (`llama3.2:latest` and `nomic-embed-text`).
+- No external API keys or paid AI services are required.
+- Uploaded documents are stored and indexed locally using ChromaDB.

@@ -1,5 +1,3 @@
-# E2M Assessment
-
 A local, AI-powered document retrieval and Q&A system (RAG) designed to process files and answer questions based on their content using entirely local models.
 
 ## Tech Stack
